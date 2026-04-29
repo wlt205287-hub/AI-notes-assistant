@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI 回答保存到 Notion - 配置</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="ansn-options-page">
+    <main class="ansn-options-shell">
+      <header class="ansn-options-header">
+        <h1>AI 回答保存到 Notion</h1>
+        <p>配置 Notion、大模型接口和总结 Prompt 后，可将 ChatGPT 与 Gemini 对话整理为 Notion 笔记。</p>
+      </header>
+
+      <form id="options-form" class="ansn-options-form">
+        <section class="ansn-options-section" aria-labelledby="notion-section-title">
+          <h2 id="notion-section-title">Notion 配置</h2>
+
+          <label class="ansn-field" for="notion-token">
+            <span>Notion API Token</span>
+            <input id="notion-token" name="notionToken" type="password" autocomplete="off" placeholder="secret_xxx">
+          </label>
+
+          <label class="ansn-field" for="notion-database-id">
+            <span>Notion Database ID</span>
+            <input id="notion-database-id" name="notionDatabaseId" type="text" autocomplete="off" placeholder="例如：xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+          </label>
+        </section>
+
+        <section class="ansn-options-section" aria-labelledby="model-section-title">
+          <h2 id="model-section-title">大模型配置</h2>
+
+          <label class="ansn-field" for="ai-provider">
+            <span>服务商 Provider</span>
+            <select id="ai-provider" name="aiProvider">
+              <option value="deepseek">DeepSeek</option>
+              <option value="openai-compatible">OpenAI 兼容接口</option>
+              <option value="custom">自定义</option>
+            </select>
+          </label>
+
+          <label class="ansn-field" for="ai-api-key">
+            <span>大模型 API Key</span>
+            <input id="ai-api-key" name="aiApiKey" type="password" autocomplete="off" placeholder="sk-xxx">
+          </label>
+
+          <label class="ansn-field" for="ai-endpoint">
+            <span>大模型 API Endpoint</span>
+            <input id="ai-endpoint" name="aiEndpoint" type="url" autocomplete="off" placeholder="https://api.deepseek.com/chat/completions">
+          </label>
+
+          <label class="ansn-field" for="ai-model">
+            <span>大模型 Model</span>
+            <input id="ai-model" name="aiModel" type="text" autocomplete="off" placeholder="deepseek-chat">
+          </label>
+        </section>
+
+        <section class="ansn-options-section" aria-labelledby="prompt-section-title">
+          <h2 id="prompt-section-title">Prompt 自定义</h2>
+
+          <label class="ansn-field" for="ai-system-prompt">
+            <span>System Prompt</span>
+            <textarea id="ai-system-prompt" name="aiSystemPrompt" rows="7" placeholder="例如：请以康奈尔笔记法总结这段对话，输出线索、笔记和总结三部分。"></textarea>
+          </label>
+
+          <p class="ansn-help-text">留空时使用默认知识点总结 Prompt；填写后会作为大模型的 System Prompt。</p>
+        </section>
+
+        <div class="ansn-actions">
+          <button id="save-options-button" type="submit" class="ansn-primary-button">保存配置</button>
+          <span id="options-status" class="ansn-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

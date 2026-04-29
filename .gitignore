@@ -1,0 +1,36 @@
+# 操作系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器与 IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 日志与临时文件
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Node / 前端工具缓存（本项目当前不使用构建工具，保留以防后续扩展）
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+.vite/
+
+# Chrome 扩展打包产物
+*.crx
+*.pem
+*.zip
+
+# 本地环境配置与密钥
+.env
+.env.*
+secrets.*
+*.key
