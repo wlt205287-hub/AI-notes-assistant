@@ -1,0 +1,3 @@
+interface:
+  display_name: "Chrome Extension Security Checklist"
+  short_description: "Check Chrome extensions for leaked secrets and release safety."
